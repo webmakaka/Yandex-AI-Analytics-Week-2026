@@ -1,0 +1,177 @@
+column,dtype,family,description,role,availability
+row_id,object,Keys,Unique synthetic row key,metadata,see description / not a model input
+group_id,object,Keys,Synthetic session; ranking group,metadata,see description / not a model input
+user_id,object,Keys,Repeated synthetic user; bootstrap unit,metadata,see description / not a model input
+item_id,object,Keys,Repeated synthetic item,metadata,see description / not a model input
+timestamp,object,Time,Prediction time and display time,metadata,see description / not a model input
+day,int64,Split,Day offset from the synthetic start date,metadata,see description / not a model input
+hour,int64,Context,Hour of display,feature,before prediction
+cart_category,object,Context,Current basket category,feature,before prediction
+category,object,Catalog,Candidate category; sometimes missing,feature,before prediction
+surface,object,Context,The cart/checkout screen,feature,before prediction
+zone,object,Context,A fictional delivery zone with no real coordinates,feature,before prediction
+place_format,object,Catalog,A fictional chain/independent store type,feature,before prediction
+cart_total,float64,Prices,"Basket value before display, in arbitrary currency units",feature,before prediction
+item_price,float64,Prices,Current candidate price after discount,feature,before prediction
+eta_minutes,float64,Delivery,"Estimated delivery time before the order, in minutes",feature,before prediction
+hist_impressions_7d,float64,History,Past item impressions over 7 days; an alias of the base counter,feature,before prediction
+hist_adds_7d,float64,History,Past item adds over 7 days; an alias of the base counter,feature,before prediction
+rating,float64,Catalog,Catalog rating; -1 means missing,feature,before prediction
+in_stock,int64,Catalog,Availability flag at prediction time,feature,before prediction
+item_age_days,int64,Cold start,Days since the item card was created,feature,before prediction
+discount_share,float64,Prices,Discount as a share of the base price,feature,before prediction
+delivery_load,float64,Delivery,Synthetic delivery load estimate,feature,before prediction
+logging_position,int64,Logging,Position under the old policy; excluded from the new scorer,metadata,see description / not a model input
+guest,int64,Cold start,Session with no available user profile,feature,before prediction
+user_history_upsell_views_7d,float64,History,Historical measure for the user: user_history_upsell_views; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_clicks_7d,float64,History,Historical measure for the user: user_history_upsell_clicks; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_additions_7d,float64,History,Historical measure for the user: user_history_upsell_additions; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_orders_7d,float64,History,Historical measure for the user: user_history_upsell_orders; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_view_click_conversion_7d,float64,History,Historical measure for the user: user_history_upsell_view_click_conversion; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_view_add_conversion_7d,float64,History,Historical measure for the user: user_history_upsell_view_add_conversion; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_view_order_conversion_7d,float64,History,Historical measure for the user: user_history_upsell_view_order_conversion; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_click_order_conversion_7d,float64,History,Historical measure for the user: user_history_upsell_click_order_conversion; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_addition_order_conversion_7d,float64,History,Historical measure for the user: user_history_upsell_addition_order_conversion; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_views_30d,float64,History,Historical measure for the user: user_history_upsell_views; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_clicks_30d,float64,History,Historical measure for the user: user_history_upsell_clicks; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_additions_30d,float64,History,Historical measure for the user: user_history_upsell_additions; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_orders_30d,float64,History,Historical measure for the user: user_history_upsell_orders; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_view_click_conversion_30d,float64,History,Historical measure for the user: user_history_upsell_view_click_conversion; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_view_add_conversion_30d,float64,History,Historical measure for the user: user_history_upsell_view_add_conversion; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_view_order_conversion_30d,float64,History,Historical measure for the user: user_history_upsell_view_order_conversion; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_click_order_conversion_30d,float64,History,Historical measure for the user: user_history_upsell_click_order_conversion; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_addition_order_conversion_30d,float64,History,Historical measure for the user: user_history_upsell_addition_order_conversion; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_views_180d,float64,History,Historical measure for the user: user_history_upsell_views; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_clicks_180d,float64,History,Historical measure for the user: user_history_upsell_clicks; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_additions_180d,float64,History,Historical measure for the user: user_history_upsell_additions; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_orders_180d,float64,History,Historical measure for the user: user_history_upsell_orders; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_view_click_conversion_180d,float64,History,Historical measure for the user: user_history_upsell_view_click_conversion; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_view_add_conversion_180d,float64,History,Historical measure for the user: user_history_upsell_view_add_conversion; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_view_order_conversion_180d,float64,History,Historical measure for the user: user_history_upsell_view_order_conversion; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_click_order_conversion_180d,float64,History,Historical measure for the user: user_history_upsell_click_order_conversion; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+user_history_upsell_addition_order_conversion_180d,float64,History,Historical measure for the user: user_history_upsell_addition_order_conversion; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_views_7d,float64,History,Historical measure for the item: product_upsell_views; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_clicks_7d,float64,History,Historical measure for the item: product_upsell_clicks; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_additions_7d,float64,History,Historical measure for the item: product_upsell_additions; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_orders_7d,float64,History,Historical measure for the item: product_upsell_orders; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_view_click_conversion_7d,float64,History,Historical measure for the item: product_upsell_view_click_conversion; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_view_add_conversion_7d,float64,History,Historical measure for the item: product_upsell_view_add_conversion; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_view_order_conversion_7d,float64,History,Historical measure for the item: product_upsell_view_order_conversion; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_click_order_conversion_7d,float64,History,Historical measure for the item: product_upsell_click_order_conversion; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_addition_order_conversion_7d,float64,History,Historical measure for the item: product_upsell_addition_order_conversion; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_views_30d,float64,History,Historical measure for the item: product_upsell_views; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_clicks_30d,float64,History,Historical measure for the item: product_upsell_clicks; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_additions_30d,float64,History,Historical measure for the item: product_upsell_additions; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_orders_30d,float64,History,Historical measure for the item: product_upsell_orders; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_view_click_conversion_30d,float64,History,Historical measure for the item: product_upsell_view_click_conversion; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_view_add_conversion_30d,float64,History,Historical measure for the item: product_upsell_view_add_conversion; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_view_order_conversion_30d,float64,History,Historical measure for the item: product_upsell_view_order_conversion; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_click_order_conversion_30d,float64,History,Historical measure for the item: product_upsell_click_order_conversion; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_addition_order_conversion_30d,float64,History,Historical measure for the item: product_upsell_addition_order_conversion; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_views_180d,float64,History,Historical measure for the item: product_upsell_views; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_clicks_180d,float64,History,Historical measure for the item: product_upsell_clicks; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_additions_180d,float64,History,Historical measure for the item: product_upsell_additions; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_orders_180d,float64,History,Historical measure for the item: product_upsell_orders; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_view_click_conversion_180d,float64,History,Historical measure for the item: product_upsell_view_click_conversion; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_view_add_conversion_180d,float64,History,Historical measure for the item: product_upsell_view_add_conversion; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_view_order_conversion_180d,float64,History,Historical measure for the item: product_upsell_view_order_conversion; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_click_order_conversion_180d,float64,History,Historical measure for the item: product_upsell_click_order_conversion; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_upsell_addition_order_conversion_180d,float64,History,Historical measure for the item: product_upsell_addition_order_conversion; 180-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+cart_cosine_similarity_min,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+cart_cosine_similarity_avg,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+cart_cosine_similarity_max,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+cart_cosine_text_similarity_min,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+cart_cosine_text_similarity_avg,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+cart_cosine_text_similarity_max,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+history_cosine_similarity_min,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+history_cosine_similarity_avg,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+history_cosine_similarity_max,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+history_cosine_text_similarity_min,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+history_cosine_text_similarity_avg,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+history_cosine_text_similarity_max,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+card_cosine_similarity_min,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+card_cosine_similarity_avg,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+card_cosine_similarity_max,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+card_cosine_text_similarity_min,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+card_cosine_text_similarity_avg,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+card_cosine_text_similarity_max,float64,Similarities,Noisy synthetic cosine estimate; the family sets the context and min/avg/max sets the aggregation; NaN for missing history or a source failure,feature,before prediction
+product_npmi_to_cart_min,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+product_npmi_to_cart_avg,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+product_npmi_to_cart_max,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+product_npmi_to_user_history_min,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+product_npmi_to_user_history_avg,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+product_npmi_to_user_history_max,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+products_npmi_min,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+products_npmi_avg,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+products_npmi_max,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+products_card_npmi_min,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+products_card_npmi_avg,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+products_card_npmi_max,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+cart_category_pmi_min,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+cart_category_pmi_avg,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+cart_category_pmi_max,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+cart_category_npmi_min,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+cart_category_npmi_avg,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+cart_category_npmi_max,float64,Co-occurrence,"Noisy synthetic PMI/NPMI estimate; min/avg/max over the context; NPMI is in [-1,1] and may be NaN with little evidence",feature,before prediction
+product_cart_upsell_views_7d,int64,History,Historical measure for the item in the basket context: product_cart_upsell_views; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_cart_upsell_clicks_7d,int64,History,Historical measure for the item in the basket context: product_cart_upsell_clicks; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_cart_upsell_additions_7d,int64,History,Historical measure for the item in the basket context: product_cart_upsell_additions; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_cart_upsell_additions_views_conversion_7d,float64,History,Historical measure for the item in the basket context: product_cart_upsell_additions_views_conversion; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_cart_upsell_clicks_views_conversion_7d,float64,History,Historical measure for the item in the basket context: product_cart_upsell_clicks_views_conversion; 7-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_cart_upsell_views_30d,int64,History,Historical measure for the item in the basket context: product_cart_upsell_views; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_cart_upsell_clicks_30d,int64,History,Historical measure for the item in the basket context: product_cart_upsell_clicks; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_cart_upsell_additions_30d,int64,History,Historical measure for the item in the basket context: product_cart_upsell_additions; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_cart_upsell_additions_views_conversion_30d,float64,History,Historical measure for the item in the basket context: product_cart_upsell_additions_views_conversion; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+product_cart_upsell_clicks_views_conversion_30d,float64,History,Historical measure for the item in the basket context: product_cart_upsell_clicks_views_conversion; 30-day window before the snapshot. Conversion rates may be NaN when the denominator is zero.,feature,before prediction
+catalog_user_bill_avg_30d,float64,User profile,"Synthetic mean basket value, delivery fee or margin over the stated window; NaN for guests",feature,before prediction
+catalog_user_delivery_fee_avg_30d,float64,User profile,"Synthetic mean basket value, delivery fee or margin over the stated window; NaN for guests",feature,before prediction
+catalog_user_margin_avg_30d,float64,User profile,"Synthetic mean basket value, delivery fee or margin over the stated window; NaN for guests",feature,before prediction
+catalog_user_bill_avg_90d,float64,User profile,"Synthetic mean basket value, delivery fee or margin over the stated window; NaN for guests",feature,before prediction
+catalog_user_delivery_fee_avg_90d,float64,User profile,"Synthetic mean basket value, delivery fee or margin over the stated window; NaN for guests",feature,before prediction
+catalog_user_margin_avg_90d,float64,User profile,"Synthetic mean basket value, delivery fee or margin over the stated window; NaN for guests",feature,before prediction
+catalog_user_bill_avg_180d,float64,User profile,"Synthetic mean basket value, delivery fee or margin over the stated window; NaN for guests",feature,before prediction
+catalog_user_delivery_fee_avg_180d,float64,User profile,"Synthetic mean basket value, delivery fee or margin over the stated window; NaN for guests",feature,before prediction
+catalog_user_margin_avg_180d,float64,User profile,"Synthetic mean basket value, delivery fee or margin over the stated window; NaN for guests",feature,before prediction
+raw_cb_relevance,float64,Existing scores,Noisy score from the earlier candidate selection stage,feature,before prediction
+cb_relevance,float64,Existing scores,Correlated score transformation; not a target probability,feature,before prediction
+smart_category_relevance,float64,Similarities,Synthetic category similarity or relevance score based on earlier context,feature,before prediction
+product_category_cart_similarity,float64,Similarities,Synthetic category similarity or relevance score based on earlier context,feature,before prediction
+product_category_history_similarity,float64,Similarities,Synthetic category similarity or relevance score based on earlier context,feature,before prediction
+last_order_category_similarity,float64,Similarities,Synthetic category similarity or relevance score based on earlier context,feature,before prediction
+candidate_is_personal,int64,History,Binary match with past activity or personalized selection flag; 0 for guests,feature,before prediction
+is_last_ordered_place,int64,History,Binary match with past activity or personalized selection flag; 0 for guests,feature,before prediction
+is_last_ordered_brand,int64,History,Binary match with past activity or personalized selection flag; 0 for guests,feature,before prediction
+FromPlaceProfile_OrdersCount,float64,Store profile,Synthetic store feature known before display; its meaning follows the name suffix,feature,before prediction
+FromPlaceProfile_PlaceIsNew,int64,Store profile,Synthetic store feature known before display; its meaning follows the name suffix,feature,before prediction
+FromPlaceProfile_PlaceTotalCTR,float64,Store profile,Synthetic store feature known before display; its meaning follows the name suffix,feature,before prediction
+FromPlaceProfile_PlaceTotalCTO,float64,Store profile,Synthetic store feature known before display; its meaning follows the name suffix,feature,before prediction
+FromPlaceProfile_PlaceAverageUserCount,float64,Store profile,Synthetic store feature known before display; its meaning follows the name suffix,feature,before prediction
+median_product_price,float64,Prices,Synthetic base price before discount,feature,before prediction
+product_photo_share,float64,Catalog,Synthetic share of completed photo content,feature,before prediction
+popularity_rank,float64,Catalog,Rank of the item's background popularity,feature,before prediction
+user_retention,float64,History,"Synthetic past activity measure, not future retention; NaN for guests",feature,before prediction
+order_retention,float64,History,"Synthetic past activity measure, not future retention; NaN for guests",feature,before prediction
+product_frac_in_orders,float64,Catalog aggregates,"Correlated synthetic item share in orders, quantities or sales value",feature,before prediction
+product_frac_in_quantity,float64,Catalog aggregates,"Correlated synthetic item share in orders, quantities or sales value",feature,before prediction
+product_frac_in_gmv,float64,Catalog aggregates,"Correlated synthetic item share in orders, quantities or sales value",feature,before prediction
+item_embedding_00,float64,Representations,Coordinate of a synthetic item/basket vector; not an embedding API result,feature,before prediction
+cart_embedding_00,float64,Representations,Coordinate of a synthetic item/basket vector; not an embedding API result,feature,before prediction
+item_embedding_01,float64,Representations,Coordinate of a synthetic item/basket vector; not an embedding API result,feature,before prediction
+cart_embedding_01,float64,Representations,Coordinate of a synthetic item/basket vector; not an embedding API result,feature,before prediction
+item_embedding_02,float64,Representations,Coordinate of a synthetic item/basket vector; not an embedding API result,feature,before prediction
+cart_embedding_02,float64,Representations,Coordinate of a synthetic item/basket vector; not an embedding API result,feature,before prediction
+item_embedding_03,float64,Representations,Coordinate of a synthetic item/basket vector; not an embedding API result,feature,before prediction
+cart_embedding_03,float64,Representations,Coordinate of a synthetic item/basket vector; not an embedding API result,feature,before prediction
+item_embedding_04,float64,Representations,Coordinate of a synthetic item/basket vector; not an embedding API result,feature,before prediction
+cart_embedding_04,float64,Representations,Coordinate of a synthetic item/basket vector; not an embedding API result,feature,before prediction
+item_embedding_05,float64,Representations,Coordinate of a synthetic item/basket vector; not an embedding API result,feature,before prediction
+cart_embedding_05,float64,Representations,Coordinate of a synthetic item/basket vector; not an embedding API result,feature,before prediction
+item_embedding_06,float64,Representations,Coordinate of a synthetic item/basket vector; not an embedding API result,feature,before prediction
+cart_embedding_06,float64,Representations,Coordinate of a synthetic item/basket vector; not an embedding API result,feature,before prediction
+item_embedding_07,float64,Representations,Coordinate of a synthetic item/basket vector; not an embedding API result,feature,before prediction
+cart_embedding_07,float64,Representations,Coordinate of a synthetic item/basket vector; not an embedding API result,feature,before prediction
+target,int64,Target,An item added within 30 minutes; at most one per session,target,see description / not a model input
+post_action_cart_value,float64,Leakage,Basket value after the action; used only to demonstrate leakage,forbidden,see description / not a model input
+feature_snapshot_at,object,Time,Midnight before prediction; all historical events are earlier,metadata,see description / not a model input
+label_ready_at,object,Time,Label is ready after 30 minutes,metadata,see description / not a model input
+dataset,object,Split,train/valid/test/gap,metadata,see description / not a model input

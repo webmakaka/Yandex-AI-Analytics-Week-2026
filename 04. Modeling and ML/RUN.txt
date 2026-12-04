@@ -1,0 +1,25 @@
+Как запустить AI in ML
+
+1. Установите Python 3.12 и распакуйте ai_in_ml_minimal.zip.
+   Ноутбук, start.py, requirements.txt, tools/ и data/ должны лежать вместе.
+
+2. Создайте свой ключ OpenRouter: https://openrouter.ai/settings/keys
+   Для выбранных моделей нужен положительный баланс OpenRouter.
+
+3. Откройте терминал в распакованной папке ai_in_ml и выполните:
+
+   macOS / Linux:
+   python3.12 -m venv .venv
+   .venv/bin/python -m pip install -r requirements.txt
+   .venv/bin/python start.py
+
+   Windows:
+   py -3.12 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   .\.venv\Scripts\python.exe start.py
+
+4. Вставьте ключ в терминал и нажмите Enter. Ввод ключа скрыт.
+   Откроется Jupyter с ноутбуком. Выберите Kernel -> Restart Kernel and Run All Cells.
+   Если браузер не открылся, перейдите по ссылке, напечатанной Jupyter в терминале.
+
+Повторный запуск: выполните только последнюю команду для своей системы.
