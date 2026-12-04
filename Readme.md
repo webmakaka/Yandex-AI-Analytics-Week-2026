@@ -31,7 +31,7 @@ https://www.youtube.com/live/2GzuntpnQOc
 
 <br/>
 
-### 05. Agentic Systems  
+### 05. Agentic Systems :+1:  
 
 Лекция:  
 https://www.youtube.com/live/etcQ4WnvlNY
