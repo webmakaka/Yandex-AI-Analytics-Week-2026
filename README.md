@@ -1,1 +1,0 @@
-# Yandex-AI-Analytics-Week-2026
