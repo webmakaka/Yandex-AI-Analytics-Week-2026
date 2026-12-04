@@ -4,11 +4,17 @@ https://shad.yandex.ru/aianalyticsweek
 
 <br/>
 
+---
+
 ### 01. Introduction to AI Analytics  
 https://www.youtube.com/live/40m-D_oYEis
 
+<br/>
+
 ### 02. From Data Platform to LLM Context: Structuring Context for Analytical Tasks
 https://www.youtube.com/live/Cc4VO1pTJ_4
+
+<br/>
 
 ### 03. Experiments and LLMs  
 
@@ -18,8 +24,12 @@ https://www.youtube.com/live/xFEzZ4PDNao
 Семинар:  
 https://www.youtube.com/live/ERCWN-jKmhE
 
+<br/>
+
 ### 04. Modeling and ML  
 https://www.youtube.com/live/2GzuntpnQOc
+
+<br/>
 
 ### 05. Agentic Systems  
 
