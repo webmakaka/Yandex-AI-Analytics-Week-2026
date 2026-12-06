@@ -1,4 +1,5 @@
-duckdb 
-pyyaml 
-scipy
-openai
+duckdb>=2.0.1
+openai>=3.65.0
+pandas>=3.1.2
+pyyaml>=6.0.4
+scipy>=1.18.1
