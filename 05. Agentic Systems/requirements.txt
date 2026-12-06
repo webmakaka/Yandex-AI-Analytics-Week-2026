@@ -1,4 +1,4 @@
-anthropic 
 duckdb 
 pyyaml 
 scipy
+openai
