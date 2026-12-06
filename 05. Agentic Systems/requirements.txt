@@ -1,0 +1,4 @@
+anthropic 
+duckdb 
+pyyaml 
+scipy
